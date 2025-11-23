@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chat Saver</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <h1>AI Chat Saver</h1>
+    <input type="text" id="chatName" placeholder="Enter chat name">
+    <button id="saveChat">Save Chat</button>
+    <hr>
+    <input type="text" id="searchChats" placeholder="Search saved chats...">
+
+    <div class="controls">
+        <button id="exportAllChats" class="control-button">Export All</button>
+        <select id="sortChats" class="control-select">
+            <option value="date-desc">Sort by Date (Newest)</option>
+            <option value="date-asc">Sort by Date (Oldest)</option>
+            <option value="name-asc">Sort by Name (A-Z)</option>
+            <option value="name-desc">Sort by Name (Z-A)</option>
+        </select>
+    </div>
+
+    <div id="savedChatsContainer">
+        <!-- Saved chats will be loaded here -->
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>

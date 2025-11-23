@@ -1,0 +1,220 @@
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    width: 450px; /* Wider for huge cards */
+    padding: 20px;
+    background-color: #e9eff6; /* Lighter, calming background */
+    color: #333;
+    margin: 0;
+}
+
+h1 {
+    font-size: 1.8em; /* Larger title */
+    color: #1a73e8; /* Google-like blue */
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 500;
+}
+
+input[type="text"] {
+    width: calc(100% - 22px);
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #c8daea; /* Softer border */
+    border-radius: 8px; /* More rounded */
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    margin-bottom: 10px;
+}
+
+button:hover {
+    background-color: #155cb7;
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: #d0e0f0;
+    margin: 25px 0;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 10px; /* Space between controls */
+}
+
+.control-button, .control-select {
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 0.95em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-grow: 1; /* Allow them to grow and fill space */
+    text-align: center;
+}
+
+.control-button {
+    background-color: #67b7f7; /* Lighter blue for control buttons */
+    color: white;
+    border: none;
+}
+
+.control-button:hover {
+    background-color: #4a90e2;
+    transform: translateY(-1px);
+}
+
+.control-select {
+    background-color: #ffffff;
+    border: 1px solid #c8daea;
+    color: #333;
+    appearance: none; /* Remove default select styling */
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%231a73e8%22%20d%3D%22M287%20197.3L159.9%2069.2c-4.9-4.9-12.8-4.9-17.7%200L5.4%20197.3c-4.9%204.9-4.9%2012.8%200%2017.7s12.8%204.9%2017.7%200l131-130.4L269.3%20215c4.9%204.9%2012.8%204.9%2017.7%200s4.8-12.9-.1-17.7z%22%2F%3E%3C%2Fsvg%3E'); /* Custom arrow */
+    background-repeat: no-repeat;
+    background-position: right 10px top 50%;
+    background-size: 12px auto;
+    padding-right: 30px; /* Space for custom arrow */
+}
+
+.control-select:focus {
+    border-color: #1a73e8;
+    outline: none;
+}
+
+#savedChatsContainer {
+    margin-top: 20px;
+    max-height: 450px; /* Increased max height for more cards */
+    overflow-y: auto;
+    border: 1px solid #d0e0f0;
+    border-radius: 8px;
+    padding: 15px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* More prominent shadow */
+}
+
+#savedChatsContainer::-webkit-scrollbar {
+    width: 8px;
+}
+
+#savedChatsContainer::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+#savedChatsContainer::-webkit-scrollbar-thumb {
+    background: #aab8c2; /* Softer scrollbar thumb */
+    border-radius: 10px;
+}
+
+#savedChatsContainer::-webkit-scrollbar-thumb:hover {
+    background: #8fa1b4;
+}
+
+/* Huge Card Styling */
+.chat-item {
+    display: flex;
+    flex-direction: column; /* Stack elements vertically */
+    justify-content: space-between;
+    padding: 18px 20px; /* Increased padding for "huge" card */
+    margin-bottom: 15px; /* Increased margin between cards */
+    background-color: #f7fcff; /* Very light blue background */
+    border-radius: 12px; /* More rounded corners */
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* More depth */
+    border: 1px solid #e0e0f0; /* Subtle border */
+}
+
+.chat-item:last-child {
+    margin-bottom: 0;
+}
+
+.chat-item:hover {
+    background-color: #eaf6ff; /* Slightly darker on hover */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); /* More pronounced shadow on hover */
+    transform: translateY(-2px); /* Lift effect on hover */
+}
+
+.chat-item span {
+    font-size: 1.2em; /* Larger font for chat name */
+    color: #2c3e50; /* Darker text for readability */
+    font-weight: 500;
+    margin-bottom: 10px; /* Space between name and date */
+    white-space: normal; /* Allow text to wrap */
+    word-wrap: break-word; /* Break long words */
+    overflow: hidden;
+    text-overflow: ellipsis; /* Still use ellipsis for extremely long names */
+    max-height: 3.6em; /* Limit to 3 lines for very long names */
+    line-height: 1.2;
+}
+
+.chat-item .chat-date {
+    font-size: 0.85em; /* Date font size */
+    color: #7f8c8d; /* Muted color for date */
+    margin-bottom: 15px; /* Space between date and actions */
+}
+
+.chat-item .chat-actions {
+    display: flex;
+    justify-content: flex-end; /* Align buttons to the right */
+    gap: 8px; /* Space between action buttons */
+}
+
+.chat-item .open-chat-button {
+    background-color: #28a745; /* Green for open button */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 15px;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.chat-item .open-chat-button:hover {
+    background-color: #218838;
+}
+
+.chat-item .delete-button {
+    background-color: #dc3545; /* Red for delete */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.2s ease;
+}
+
+.chat-item .delete-button:hover {
+    background-color: #c82333;
+}
+
+.chat-item .chat-tag {
+    font-size: 0.8em; /* Smaller font size for the tag */
+    color: #5d6d7e; /* A slightly darker, muted color */
+    margin-left: 5px; /* Space between name and tag */
+    font-weight: normal; /* Normal weight, as the name is bold */
+    background-color: #e0efff; /* Very light blue background for the tag */
+    padding: 3px 6px;
+    border-radius: 5px;
+}
